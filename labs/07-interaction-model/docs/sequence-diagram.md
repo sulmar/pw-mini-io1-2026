@@ -6,19 +6,19 @@ Diagram sekwencji (*Sequence Diagram*) pokazuje, kto z kim się komunikuje, w ja
 
 ## Dziewięć symboli
 
-Fragmenty składni w tabeli stosuje się wewnątrz `@startuml` i `@enduml`. Nazwy `Assistant`, `Catalog`, `Machine` oraz `RoutePlanner` to aliasy uczestników z pełnego przykładu poniżej.
+Fragmenty w tabeli wstawia się między `@startuml` a `@enduml`.
 
-| Symbol | Nazwa polska | Nazwa angielska | Znaczenie | Składnia PlantUML — przykład |
-| --- | --- | --- | --- | --- |
-| ![Aktor — Student](images/sequence-diagram/actor.svg) | **Aktor** | Actor | Rola osoby lub systemu zewnętrznego uczestniczącego w interakcji. W tym scenariuszu Student inicjuje rozmowę. | `actor Student` |
-| ![Uczestnik — Asystent AI](images/sequence-diagram/participant.svg) | **Uczestnik** | Participant | Prostokąt z nazwą obiektu, komponentu lub usługi uczestniczącej w interakcji, np. Asystent AI. | `participant "Asystent AI" as Assistant` |
-| ![Pionowa przerywana linia życia](images/sequence-diagram/lifeline.svg) | **Linia życia** | Lifeline | Pionowa przerywana linia pod nagłówkiem uczestnika pokazuje jego udział w interakcji w czasie. Formalnie linia życia UML obejmuje również nagłówek. | `participant "Asystent AI" as Assistant`<br>Linia jest rysowana automatycznie; nie wymaga osobnego polecenia. |
-| ![Prostokąt aktywacji na linii życia](images/sequence-diagram/activation.svg) | **Pasek aktywacji** | Execution Specification (Activation Bar) | Wąski prostokąt oznacza okres wykonywania zachowania przez uczestnika; może obejmować oczekiwanie na wynik wywołania. | `activate Assistant`<br>`Assistant -> Catalog: Wyszukaj automaty z kawą`<br>`Catalog --> Assistant: Lista automatów`<br>`deactivate Assistant` |
-| ![Ciągła strzałka z wypełnionym grotem](images/sequence-diagram/synchronous-message.svg) | **Komunikat synchroniczny** | Synchronous Message | Ciągła linia z wypełnionym grotem. Nadawca wywołuje operację i oczekuje na jej zakończenie. Tak interpretujemy żądania w tym przykładzie. | `Assistant -> Machine: Sprawdź stan` |
-| ![Przerywana strzałka odpowiedzi](images/sequence-diagram/reply-message.svg) | **Komunikat zwrotny** | Reply Message | Przerywana linia oznacza odpowiedź na wcześniejsze wywołanie, np. zwrócenie aktualnego stanu automatu. | `Machine --> Assistant: Aktualny stan`<br>Wariant z otwartym grotem jak na ilustracji: `Machine -->> Assistant: Aktualny stan`. |
-| ![Ramka loop obejmująca powtarzane komunikaty](images/sequence-diagram/loop.svg) | **Pętla** | Loop Combined Fragment | Ramka z operatorem `loop` obejmuje interakcję powtarzaną zgodnie z zakresem iteracji lub warunkiem kontynuacji. Tutaj powtarzamy sprawdzenie dla każdego automatu. | `loop Dla każdego automatu`<br>`Assistant -> Machine: Sprawdź stan`<br>`Machine --> Assistant: Aktualny stan`<br>`end` |
-| ![Ramka alt z dwoma wariantami](images/sequence-diagram/alt.svg) | **Alternatywa** | Alternative Combined Fragment | Ramka `alt` zawiera warianty rozdzielone poziomą przerywaną linią. W przykładzie warunki są rozłączne: wykonywana jest gałąź dla dostępnych automatów albo gałąź ich braku. | `alt Istnieją czynne automaty`<br>`Assistant -> RoutePlanner: Wyznacz trasę`<br>`else Brak czynnych automatów`<br>`Assistant --> Student: Brak dostępnych automatów`<br>`end` |
-| ![Warunek w nawiasach kwadratowych](images/sequence-diagram/guard.svg) | **Warunek dozoru** | Guard (Interaction Constraint) | Wyrażenie logiczne w nawiasach kwadratowych ogranicza wykonanie wariantu interakcji. Nie jest komunikatem ani osobnym uczestnikiem. | `alt Istnieją czynne automaty`<br>Tekst po `alt` określa warunek gałęzi; PlantUML wyświetla go w nawiasach kwadratowych. |
+| Symbol | Element | Opis | W PlantUML |
+| --- | --- | --- | --- |
+| ![Aktor](images/sequence-diagram/actor.svg) | **Aktor** (Actor) | Osoba lub system zewnętrzny inicjujący interakcję. Przykład: Student. | `actor Student` |
+| ![Uczestnik](images/sequence-diagram/participant.svg) | **Uczestnik** (Participant) | Obiekt, komponent lub usługa biorąca udział w interakcji. Przykład: Asystent AI, Katalog miejsc, Planer trasy. | `participant "Asystent AI" as Assistant` |
+| ![Linia życia](images/sequence-diagram/lifeline.svg) | **Linia życia** (Lifeline) | Pionowa, przerywana linia uczestnika w czasie trwania interakcji. Upływ czasu idzie w dół diagramu. | Rysowana automatycznie |
+| ![Pasek aktywacji](images/sequence-diagram/activation.svg) | **Pasek aktywacji** (Execution Specification) | Wąski prostokąt na linii życia: okres wykonywania zachowania przez uczestnika. | `activate`, `deactivate` |
+| ![Komunikat synchroniczny](images/sequence-diagram/synchronous-message.svg) | **Komunikat synchroniczny** (Synchronous Message) | Ciągła linia z wypełnionym grotem. Nadawca czeka na zakończenie wywołania. | `->` |
+| ![Komunikat zwrotny](images/sequence-diagram/reply-message.svg) | **Komunikat zwrotny** (Reply Message) | Przerywana linia: odpowiedź na wcześniejsze wywołanie, np. zwrócenie wyniku. | `-->` |
+| ![Pętla](images/sequence-diagram/loop.svg) | **Pętla** (Loop) | Ramka obejmująca komunikaty powtarzane, dopóki spełniony jest warunek. | `loop warunek` … `end` |
+| ![Alternatywa](images/sequence-diagram/alt.svg) | **Alternatywa** (Alternative) | Ramka z wariantami rozdzielonymi przerywaną linią; wykonywany jest jeden wariant. | `alt warunek` … `else` … `end` |
+| ![Warunek dozoru](images/sequence-diagram/guard.svg) | **Warunek dozoru** (Guard) | Wyrażenie logiczne w nawiasach kwadratowych ograniczające wariant interakcji. | Tekst po `alt` lub `loop` |
 
 ## Uwagi do zapisu
 
