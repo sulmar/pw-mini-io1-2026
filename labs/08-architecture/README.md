@@ -24,6 +24,74 @@ Diagram komponentów UML pozwala przedstawić:
 
 Nie każdy komponent musi być osobną aplikacją lub mikroserwisem. Podział systemu powinien wynikać przede wszystkim z wymagań, odpowiedzialności oraz przewidywanych zmian.
 
+
+### Czym się różnią **Interfejsy dostarczane *(Provided Interface)*** a **Interfejsy wymagane *(Required Interface)***?
+
+Najłatwiej wyjaśnić to na przykładzie aplikacji [TupZak](https://github.com/sulmar/tup-zak/blob/main/docs/architecture/readme.md).
+
+Mamy dwa komponenty:
+- Asystent AI – odpowiada na pytania studentów.
+- Katalog miejsc – przechowuje i wyszukuje informacje o miejscach na kampusie.
+
+Student pyta: „Gdzie znajduje się sala 101?”.
+
+Asystent AI potrzebuje możliwości wyszukania sali, a Katalog miejsc udostępnia taką możliwość.
+
+| | Interfejs dostarczany | Interfejs wymagany |
+|---|---|---|
+| Pytanie | Co oferuję innym? | Czego potrzebuję od innych? |
+| Komponent | Katalog miejsc | Asystent AI |
+| Interfejs | Wyszukiwanie miejsc | Wyszukiwanie miejsc |
+| Symbol UML | Kółko (lollipop) | Półkole (socket) |
+
+Ten sam interfejs jest dostarczany przez jeden komponent i wymagany przez drugi.
+
+**Przykład w C#**
+
+Interfejs określa kontrakt pomiędzy komponentami:
+
+```csharp
+public interface IPlaceCatalog
+{
+    Place Find(string name);
+}
+```
+
+**Interfejs dostarczany (Provided Interface)** – komponent implementuje interfejs:
+
+```csharp
+public class PlaceCatalog : IPlaceCatalog
+{
+    public Place Find(string name)
+    {
+        // Wyszukiwanie miejsca w bazie danych
+    }
+}
+```
+
+**Interfejs wymagany (Required Interface)** – komponent korzysta z interfejsu:
+
+```csharp
+public class AiAssistant(IPlaceCatalog catalog)
+{
+    public Place FindPlace(string name)
+    {
+        return catalog.Find(name);
+    }
+}
+```
+
+**Jak zapamiętać?**
+
+Można posłużyć się analogią z życia codziennego:
+- 🔌 Gniazdko elektryczne – dostarcza energię.
+- 💻 Laptop z zasilaczem – wymaga energii.
+
+Jeżeli interfejsy są zgodne, urządzenia mogą ze sobą współpracować.
+
+Podobnie w architekturze oprogramowania komponent może jednocześnie dostarczać własne usługi i wymagać usług innych komponentów.
+
+
 ## Zadanie — Projektowanie architektury
 
 Na podstawie własnego projektu:
