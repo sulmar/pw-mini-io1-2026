@@ -97,7 +97,7 @@ Podobnie w architekturze oprogramowania komponent może jednocześnie dostarcza�
 Na podstawie własnego projektu:
 
 1. Zidentyfikuj główne komponenty systemu i określ ich odpowiedzialności.
-2. Przygotuj **diagram komponentów UML w PlantUML**, przedstawiający komponenty, ich zależności oraz sposób komunikacji.
+2. Przygotuj **diagramy C4**, przedstawiające kontekst, kontenery, komponenty i kod (wykorzystaj wcześniejszy diagram klas UML).
 3. Określ, które komponenty komunikują się synchronicznie, a które asynchronicznie.
 4. **Uzasadnij 2–3 decyzje architektoniczne**, opisując:
    - Problem i rozważane alternatywy.
