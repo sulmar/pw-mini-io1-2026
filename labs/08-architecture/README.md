@@ -91,6 +91,19 @@ Jeżeli interfejsy są zgodne, urządzenia mogą ze sobą współpracować.
 
 Podobnie w architekturze oprogramowania komponent może jednocześnie dostarczać własne usługi i wymagać usług innych komponentów.
 
+### Różne rodzaje baz danych
+
+Każdy komponent, który przechowuje dane, musi wybrać sposób ich zapisu. Żadna baza nie jest uniwersalna, dlatego system często łączy kilka typów.
+
+| Typ | Ikona | Opis | Przykład użycia |
+|:---|:---:|:---|:---|
+| Relacyjna | ![relacyjne](img/bazy/relacyjne.svg) | Tabele powiązane kluczami obcymi, transakcje ACID | Zamówienia, rejestracja studentów |
+| Dokumentowa | ![dokumentowe](img/bazy/dokumentowe.svg) | Elastyczne dokumenty (np. JSON) o zmiennej strukturze | Katalog produktów |
+| Klucz-wartość | ![klucz-wartość](img/bazy/klucz-wartosc.svg) | Bardzo szybki dostęp po unikalnym kluczu | Cache, sesje (np. Redis) |
+| Grafowa | ![grafowe](img/bazy/grafowe.svg) | Węzły i krawędzie opisujące zależności | Relacje między miejscami, znajomości |
+| Szeregów czasowych | ![szeregów czasowych](img/bazy/szeregow-czasowych.svg) | Zapis i agregacja danych w czasie | Odczyty czujników, metryki (np. InfluxDB) |
+| Wektorowa | ![wektorowe](img/bazy/wektorowe.svg) | Wyszukiwanie elementów o podobnym znaczeniu (embeddingi) | Wyszukiwanie semantyczne, asystent AI |
+
 
 ## Zadanie — Projektowanie architektury
 
